@@ -180,9 +180,9 @@
         </li>
         <li>
           <h3>Promote to production</h3>
-          <p class="step-meta"><span>Azure: production, the live demo</span><span>Started by hand, checked automatically</span></p>
-          <p>Before touching production, the workflow looks for a passing QA test run for this exact image and refuses without one. Then it deploys, and finishes with read-only smoke tests against production itself.</p>
-          <p class="why"><strong>Why:</strong> When to release is a person's decision, but manual steps are where mistakes happen, like promoting a build that was never tested. So the workflow checks the evidence instead of trusting whoever started it. The smoke tests confirm the live site works without changing its data.</p>
+          <p class="step-meta"><span>Azure: production, the live demo</span><span>Started by hand, checked automatically, then approved</span></p>
+          <p>Before touching production, the workflow looks for a passing QA test run for this exact image and refuses without one. If the check passes, it waits for a designated reviewer to sign off. Then it deploys, and finishes with read-only smoke tests against production itself.</p>
+          <p class="why"><strong>Why:</strong> When to release is a person's decision, but manual steps are where mistakes happen, like promoting a build that was never tested. So the workflow checks the evidence instead of trusting whoever started it. The approval controls who can release: anyone on the team can start a promotion, but only a designated reviewer can let it reach production, and GitHub records who did. The smoke tests confirm the live site works without changing its data.</p>
         </li>
       </ol>
       <p class="more">Every deployment is recorded in the repository: which image, when, and why. That record is the release history, and rolling back means promoting an image production has run before.</p>
