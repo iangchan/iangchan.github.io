@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ian Chan · ContractDemo: a QA and DevOps portfolio project</title>
+  <meta name="description" content="ContractDemo: a contract management app built as a system under test, with tests at three layers and a gated dev → QA → prod pipeline on Azure.">
+  <meta name="color-scheme" content="light dark">
+  <!-- Apply a theme the visitor picked on an earlier visit before the page draws, so it doesn't flash. -->
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch { /* storage blocked: follow the system setting */ }
+  </script>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/theme.js" defer></script>
+  <script src="assets/status.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="name">Ian Chan <span class="role">· Quality Engineer: Test Automation and DevOps</span></p>
+      <div class="header-tools">
+        <nav aria-label="Sections">
+          <ul>
+            <li><a href="#demonstrates">What It Shows</a></li>
+            <li><a href="#case-studies">Case Studies</a></li>
+            <li><a href="#pipeline">Pipeline</a></li>
+            <li><a href="#try-it">Try It</a></li>
+          </ul>
+        </nav>
+        <!-- Shown by assets/theme.js; without JavaScript the page follows the system setting. -->
+        <button type="button" class="theme-toggle" data-testid="theme-toggle" aria-label="Dark theme" aria-pressed="false" hidden>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title">ContractDemo</h1>
+      <p class="lead">
+        A contract management app I built as a <strong>system under test</strong>: requirements with IDs,
+        tests at three layers, and a release pipeline that only lets a build reach production after QA's
+        tests have passed against that exact build.
+      </p>
+      <p class="actions">
+        <a class="button primary" href="https://ca-contractdemo-prod.yellowbeach-8e367f78.centralus.azurecontainerapps.io" data-testid="demo-link">Try the live demo</a>
+        <a class="button" href="https://github.com/iangchan/QAsample" data-testid="repo-link">View the code on GitHub</a>
+      </p>
+      <p class="note">The demo uses fictional data, reset every Sunday night.</p>
+      <p class="note">Since the demo runs on Azure's free-tier database, the first sign-in can take up to a minute.</p>
+
+      <!-- Filled in by assets/status.js from prod's deployment record. Stays hidden if that can't be read. -->
+      <div class="status" data-testid="status-strip" hidden>
+        <span class="status-item"><span class="dot" aria-hidden="true"></span>Production runs <a data-field="version"></a></span>
+        <span class="status-item">deployed <time data-field="deployedAt"></time></span>
+        <span class="status-item">commit <a data-field="commit" class="mono"></a></span>
+        <a class="status-item" data-field="badge" href="https://github.com/iangchan/QAsample/actions/workflows/ci.yml"><img src="https://github.com/iangchan/QAsample/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status" width="100" height="20"></a>
+      </div>
+    </section>
+
+    <section id="demonstrates" class="wrap" aria-labelledby="demonstrates-title">
+      <h2 id="demonstrates-title">What This Project Demonstrates</h2>
+      <ul class="tiles">
+        <li class="tile">
+          <h3>Tests at three layers</h3>
+          <p><strong>193</strong> unit tests (xUnit), <strong>126</strong> API requests (Bruno) and <strong>634</strong> UI tests (Playwright TypeScript) in Chromium, Firefox and WebKit. Each test names the requirement it checks.</p>
+          <a href="https://github.com/iangchan/QAsample/tree/main/tests">The test suites</a>
+        </li>
+        <li class="tile">
+          <h3>A gated release pipeline</h3>
+          <p>One image, built once and promoted by digest from dev to QA to prod. Prod refuses any build that QA's API and UI suites haven't passed against.</p>
+          <a href="https://github.com/iangchan/QAsample/tree/main/.github/workflows">The GitHub Actions workflows</a>
+        </li>
+        <li class="tile">
+          <h3>Infrastructure as code</h3>
+          <p>Azure Container Apps, Azure SQL and Key Vault in Terraform, one module for all three environments. GitHub signs in to Azure with OIDC: no stored cloud passwords.</p>
+          <a href="https://github.com/iangchan/QAsample/tree/main/infra">The Terraform</a>
+        </li>
+        <li class="tile">
+          <h3>Security testing</h3>
+          <p>SQL injection through every text input, mass assignment, forged and unsigned tokens, and security headers. Plus image scanning (Trivy), CodeQL and a secret scan of the whole history.</p>
+          <a href="https://github.com/iangchan/QAsample/tree/main/tests/api/security">The security tests</a>
+        </li>
+        <li class="tile">
+          <h3>Accessibility</h3>
+          <p>Every page is scanned with axe-core in the UI suite, with checks for keyboard use, visible focus and announced form errors.</p>
+          <a href="https://github.com/iangchan/QAsample/tree/main/tests/ContractDemo.E2E/tests/accessibility">The accessibility tests</a>
+        </li>
+        <li class="tile">
+          <h3>AI-assisted, human-reviewed</h3>
+          <p>Built with an AI coding assistant, as a way to learn to bring AI into QA and DevOps. I set the direction and the quality bar, reviewed every change, and wrote up where the AI got it wrong.</p>
+          <a href="https://github.com/iangchan/QAsample#how-this-was-built">How this was built</a>
+        </li>
+      </ul>
+      <p class="more">The reasoning behind each major choice is in the <a href="https://github.com/iangchan/QAsample/blob/main/docs/adr/README.md">architecture decision records</a>, and every rule is in the <a href="https://github.com/iangchan/QAsample/blob/main/docs/specification.md">specification</a>.</p>
+    </section>
+
+    <section id="case-studies" class="wrap" aria-labelledby="case-studies-title">
+      <h2 id="case-studies-title">Case Studies</h2>
+      <p class="section-lead">What happened when the tests and the pipeline met real problems. Each one links to its evidence: runs, logs and screenshots.</p>
+      <div class="cases">
+        <article class="case">
+          <h3>The prod gate refused a build QA hadn't tested</h3>
+          <dl>
+            <dt>Problem</dt>
+            <dd>Promoting to prod is a manual step, and a person can promote the wrong build, or one that deployed to QA but was never tested.</dd>
+            <dt>Approach</dt>
+            <dd>The prod workflow ignores what the person believes. It reads what QA runs and requires a passing QA test run for that exact image digest.</dd>
+            <dt>Outcome</dt>
+            <dd>The first prod promotion tried a build with no test run yet. The gate stopped it in 10 seconds, before signing in to Azure.</dd>
+          </dl>
+          <a href="https://github.com/iangchan/QAsample/blob/main/docs/case-studies/0007-prod-gate-blocked-untested-build.md">Read case study 0007</a>
+        </article>
+        <article class="case">
+          <h3>The security tests found a misconfigured server</h3>
+          <dl>
+            <dt>Problem</dt>
+            <dd>The dev environment had been running with settings meant for a developer's own machine: no HSTS header, and stack traces for anyone who caused an error.</dd>
+            <dt>Approach</dt>
+            <dd>API security tests check the response headers on every deployed environment, not just locally, where that check can't fail.</dd>
+            <dt>Outcome</dt>
+            <dd>Their first run against dev caught it. Dev was fixed, and Terraform now refuses that setting for any deployed environment.</dd>
+          </dl>
+          <a href="https://github.com/iangchan/QAsample/blob/main/docs/case-studies/0009-security-tests-found-dev-misconfiguration.md">Read case study 0009</a>
+        </article>
+        <article class="case">
+          <h3>Reviewing the tests an AI wrote</h3>
+          <dl>
+            <dt>Problem</dt>
+            <dd>AI-written UI tests passed and looked complete, but some only checked the seed data, and one example stood in for every combination.</dd>
+            <dt>Approach</dt>
+            <dd>Reviewing them against the spec, and separating two questions: can the list show every combination, and does it follow a change.</dd>
+            <dt>Outcome</dt>
+            <dd>A seed built as a matrix, tests that create their own data, and an AI suggestion to delete a test, rejected with the reason.</dd>
+          </dl>
+          <a href="https://github.com/iangchan/QAsample/blob/main/docs/case-studies/0004-reviewing-ai-written-tests.md">Read case study 0004</a>
+        </article>
+      </div>
+      <p class="more"><a href="https://github.com/iangchan/QAsample/tree/main/docs/case-studies">All nine case studies</a></p>
+    </section>
+
+    <section id="pipeline" class="wrap" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">How a Release Reaches Production</h2>
+      <p class="section-lead">
+        The app is packaged once, as a container image. That same image then moves through three
+        copies of the app on Azure: <strong>dev</strong>, <strong>QA</strong> and <strong>production</strong>.
+        Nothing is rebuilt along the way, so the image that passed QA's tests is exactly the one that reaches production.
+      </p>
+      <ol class="pipeline">
+        <li>
+          <h3>Build and check</h3>
+          <p class="step-meta"><span>Runs on GitHub Actions</span><span>Automatic, on every change to the code</span></p>
+          <p>Compiles the app and runs the 193 unit tests, scans the code and the image for vulnerabilities and leaked secrets, then packages the app as a container image and stores it in GitHub's registry.</p>
+          <p class="why"><strong>Why:</strong> The cheapest problems to fix are the ones found minutes after they're written, before anything is deployed. Building the image once, here, means every later step runs identical software.</p>
+        </li>
+        <li>
+          <h3>Deploy to dev</h3>
+          <p class="step-meta"><span>Azure: the dev environment</span><span>Automatic, once the build passes</span></p>
+          <p>Updates dev's database, deploys the new image, and checks that dev is running exactly that image.</p>
+          <p class="why"><strong>Why:</strong> On a team, several developers push changes to the same code throughout the day, and each one goes to dev right away. Dev is where those changes are first tried together, in the cloud, where a change that worked on a laptop can still fail through configuration, a database change or networking. Developers can push to dev at any time, without waiting for later steps, such as QA testing, to finish.</p>
+        </li>
+        <li>
+          <h3>Promote to QA</h3>
+          <p class="step-meta"><span>Azure: the QA environment</span><span>Started by hand</span></p>
+          <p>Deploys the image dev is running to QA, the same way.</p>
+          <p class="why"><strong>Why:</strong> Because dev takes every change as it comes, a build there can mix work that isn't finished, or doesn't fit together yet. QA only changes when someone, such as a QA analyst or a release lead, chooses a build that's ready. It then stays steady while it's tested, so the results describe that one build.</p>
+        </li>
+        <li class="gate">
+          <h3>Test QA</h3>
+          <p class="step-meta"><span>GitHub Actions, testing QA</span><span>Automatic, after each promotion</span></p>
+          <p class="what">Runs the 126 API requests (Bruno), then the 634 UI tests in Chrome, Firefox and Safari's engine (Playwright). The result is recorded against that exact image. <strong>This is the gate</strong>: without a pass, the image can't go further.</p>
+          <p class="why"><strong>Why:</strong> Unit tests check pieces of the code on their own. These check the whole app the way people and other systems use it, on real infrastructure. Recording the result against the image turns "it passed" into evidence anyone can check.</p>
+        </li>
+        <li>
+          <h3>Promote to production</h3>
+          <p class="step-meta"><span>Azure: production, the live demo</span><span>Started by hand, checked automatically</span></p>
+          <p>Before touching production, the workflow looks for a passing QA test run for this exact image and refuses without one. Then it deploys, and finishes with read-only smoke tests against production itself.</p>
+          <p class="why"><strong>Why:</strong> When to release is a person's decision, but manual steps are where mistakes happen, like promoting a build that was never tested. So the workflow checks the evidence instead of trusting whoever started it. The smoke tests confirm the live site works without changing its data.</p>
+        </li>
+      </ol>
+      <p class="more">Every deployment is recorded in the repository: which image, when, and why. That record is the release history, and rolling back means promoting an image production has run before.</p>
+    </section>
+
+    <section id="try-it" class="wrap" aria-labelledby="try-it-title">
+      <h2 id="try-it-title">Try It Yourself</h2>
+      <p class="section-lead">The sign-in page lists a demo account for each role and the shared password. A short tour of the rules the tests check:</p>
+      <ol class="tour">
+        <li>Sign in as <code>author1</code> and create a contract worth <strong>$50,000</strong> or more, then submit it for review.</li>
+        <li>Sign in as <code>reviewer1</code> and forward it for approval.</li>
+        <li>Sign in as <code>approver1</code> and approve it. At $50,000 or more it needs a second approver.</li>
+        <li>Sign in as <code>author.approver</code> for the second approval. This user can also write contracts, but can never approve their own: separation of duties.</li>
+        <li>Sign in as <code>admin1</code> and open the audit log: every step above is recorded, with who did it.</li>
+      </ol>
+      <p class="actions"><a class="button primary" href="https://ca-contractdemo-prod.yellowbeach-8e367f78.centralus.azurecontainerapps.io">Open the demo</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>I'm a quality engineer in Edmonton, Alberta, working on test automation, release sign-off and CI/CD. This project is a showcase of my QA and DevOps skills.</p>
+      <ul class="links">
+        <li><a href="https://ca.linkedin.com/in/iangchan">LinkedIn</a></li>
+        <li><a href="https://github.com/iangchan">GitHub</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "iangchan.github.io",
+  "private": true,
+  "description": "Portfolio site for ContractDemo",
+  "scripts": {
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.0"
+  }
+}
