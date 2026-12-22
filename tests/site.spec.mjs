@@ -38,6 +38,7 @@ test.describe('Header and calls to action', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('ContractDemo');
     await expect(page.getByTestId('demo-link')).toHaveAttribute('href', DEMO_URL);
     await expect(page.getByTestId('repo-link')).toHaveAttribute('href', 'https://github.com/iangchan/QAsample');
+    await expect(page.getByTestId('test-report-link')).toHaveAttribute('href', 'https://iangchan.github.io/QAsample/');
   });
 
   test('opening the page wakes the demo before the visitor clicks', async ({ page }) => {

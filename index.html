@@ -70,7 +70,8 @@
       <ul class="tiles">
         <li class="tile">
           <h3>Tests at three layers</h3>
-          <p><strong>193</strong> unit tests (xUnit), <strong>126</strong> API requests (Bruno) and <strong>644</strong> UI tests (Playwright TypeScript) in Chromium, Firefox and WebKit. Each test names the requirement it checks.</p>
+          <p><strong>227</strong> unit tests (xUnit), <strong>159</strong> API requests (Bruno) and <strong>647</strong> UI tests (Playwright TypeScript) in Chromium, Firefox and WebKit. Each test names the requirement it checks, and every QA run publishes a report with each test's history.</p>
+          <a href="https://iangchan.github.io/QAsample/" data-testid="test-report-link">The latest test report</a>
           <a href="https://github.com/iangchan/QAsample/tree/main/tests">The test suites</a>
         </li>
         <li class="tile">
@@ -143,7 +144,7 @@
           <a href="https://github.com/iangchan/QAsample/blob/main/docs/case-studies/0004-reviewing-ai-written-tests.md">Read case study 0004</a>
         </article>
       </div>
-      <p class="more"><a href="https://github.com/iangchan/QAsample/tree/main/docs/case-studies">All twelve case studies</a></p>
+      <p class="more"><a href="https://github.com/iangchan/QAsample/tree/main/docs/case-studies">All fourteen case studies</a></p>
     </section>
 
     <section id="pipeline" class="wrap" aria-labelledby="pipeline-title">
@@ -157,7 +158,7 @@
         <li>
           <h3>Build and check</h3>
           <p class="step-meta"><span>Runs on GitHub Actions</span><span>Automatic, on every change to the code</span></p>
-          <p>Compiles the app and runs the 193 unit tests, scans the code and the image for vulnerabilities and leaked secrets, then packages the app as a container image and stores it in GitHub's registry.</p>
+          <p>Compiles the app and runs the 227 unit tests, scans the code and the image for vulnerabilities and leaked secrets, then packages the app as a container image and stores it in GitHub's registry.</p>
           <p class="why"><strong>Why:</strong> The cheapest problems to fix are the ones found minutes after they're written, before anything is deployed. Building the image once, here, means every later step runs identical software.</p>
         </li>
         <li>
@@ -175,17 +176,17 @@
         <li class="gate">
           <h3>Test QA</h3>
           <p class="step-meta"><span>GitHub Actions, testing QA</span><span>Automatic, after each promotion</span></p>
-          <p class="what">Runs the 126 API requests (Bruno), then the 644 UI tests in Chrome, Firefox and Safari's engine (Playwright), then a security scan of the web pages (OWASP ZAP). The result is recorded against that exact image. <strong>This is the gate</strong>: without a pass, the image can't go further.</p>
+          <p class="what">Runs the 159 API requests (Bruno), then the 647 UI tests in Chrome, Firefox and Safari's engine (Playwright), then a security scan of the web pages (OWASP ZAP). The result is recorded against that exact image. <strong>This is the gate</strong>: without a pass, the image can't go further.</p>
           <p class="why"><strong>Why:</strong> Unit tests check pieces of the code on their own. These check the whole app the way people and other systems use it, on real infrastructure, and the scan checks what its pages reveal to an attacker. Recording the result against the image turns "it passed" into evidence anyone can check.</p>
         </li>
         <li>
           <h3>Promote to production</h3>
           <p class="step-meta"><span>Azure: production, the live demo</span><span>Started by hand, checked automatically, then approved</span></p>
-          <p>Before touching production, the workflow looks for a passing QA test run for this exact image and refuses without one. If the check passes, it waits for a designated reviewer to sign off. Then it deploys, and finishes with read-only smoke tests against production itself.</p>
-          <p class="why"><strong>Why:</strong> When to release is a person's decision, but manual steps are where mistakes happen, like promoting a build that was never tested. So the workflow checks the evidence instead of trusting whoever started it. The approval controls who can release: anyone on the team can start a promotion, but only a designated reviewer can let it reach production, and GitHub records who did. The smoke tests confirm the live site works without changing its data.</p>
+          <p>Before touching production, the workflow looks for a passing QA test run for this exact image and refuses without one. If the check passes, it waits for a designated reviewer to sign off. Then it starts the new version next to the live one, with no visitors, and runs read-only smoke tests against it. Only when they pass are visitors moved to it. The old version is kept, turned off, so switching back takes a couple of minutes.</p>
+          <p class="why"><strong>Why:</strong> When to release is a person's decision, but manual steps are where mistakes happen, like promoting a build that was never tested. So the workflow checks the evidence instead of trusting whoever started it. The approval controls who can release: anyone on the team can start a promotion, but only a designated reviewer can let it reach production, and GitHub records who did. Testing the new version before anyone uses it means a broken build never reaches visitors. For a bigger change, the new version can instead wait, unused, for a person to try it before a second approval moves visitors over.</p>
         </li>
       </ol>
-      <p class="more">Every deployment is recorded in the repository: which image, when, and why. That record is the release history, and rolling back means promoting an image production has run before.</p>
+      <p class="more">Every deployment is recorded in the repository: which image, when, what kind (promotion, rollback or switch back) and why, and each production version gets a GitHub Release with its notes. That record is the release history, and rolling back means promoting an image production has run before.</p>
     </section>
 
     <section id="try-it" class="wrap" aria-labelledby="try-it-title">

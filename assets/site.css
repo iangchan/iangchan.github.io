@@ -195,6 +195,7 @@ h3 { font-size: 1.08rem; margin: 0 0 0.5rem; }
   border-radius: var(--radius);
 }
 .tile p { margin: 0 0 0.8rem; flex: 1; }
+.tile a + a { margin-top: 0.4rem; }
 
 /* Case studies */
 
